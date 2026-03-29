@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NL → SQL | Local Database</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Animated Background Orbs -->
+  <div class="bg-glow">
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+  </div>
+
+  <div class="app-container">
+    <header class="app-header fade-in">
+      <div class="badge"><span class="badge-dot"></span><span class="badge-text">CLR / LALR Engine Active</span></div>
+      <h1 class="gradient-text">NL&nbsp;to&nbsp;SQL</h1>
+      <p class="subtitle">
+        Type in plain English — convert to SQL and run it against a live local database.
+      </p>
+    </header>
+
+    <main class="grid-layout">
+      <!-- Input Panel -->
+      <section class="panel fade-in delay-1" id="card-input">
+        <div class="panel-header">
+          <span class="header-icon">💬</span>
+          <h2>English Query Input</h2>
+        </div>
+        <div class="panel-content">
+          <div class="input-wrapper">
+            <textarea id="nlInput" placeholder="e.g. Please give me the roll numbers of the students whose cpi is more than 7." spellcheck="false"></textarea>
+          </div>
+          <button class="btn btn-primary" id="parseBtn" onclick="parseQuery()">
+            ⚡ Parse &amp; Generate SQL
+          </button>
+          <p class="hint">Tip: Press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to parse</p>
+        </div>
+      </section>
+
+      <!-- Output Panel -->
+      <section class="panel fade-in delay-2" id="card-output">
+        <div class="panel-header">
+          <span class="header-icon">🗄️</span>
+          <h2>Generated SQL Output</h2>
+        </div>
+        <div class="panel-content flex-col">
+          <div class="sql-box" id="sqlBox">
+            <code id="sqlText" class="placeholder">// SQL will appear here…</code>
+            <button class="copy-btn" id="copyBtn" onclick="copySQL()" hidden>COPY</button>
+          </div>
+          <button class="btn btn-success" id="runBtn" onclick="runQuery()" hidden>
+            ▶ Run Query
+          </button>
+        </div>
+        <div class="status-bar">
+          <div class="status-indicator">
+            <span class="status-dot" id="statusDot"></span>
+            <span id="statusText">Awaiting input…</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Results Panel -->
+      <section class="panel full-width fade-in delay-3" id="card-results" style="display:none">
+        <div class="panel-header">
+          <span class="header-icon">📋</span>
+          <h2>Query Results</h2>
+        </div>
+        <div class="panel-content no-pad" id="resultsBody">
+        </div>
+      </section>
+
+      <!-- Examples Panel -->
+      <section class="panel fade-in delay-4">
+        <div class="panel-header">
+          <span class="header-icon">💡</span>
+          <h2>Example Queries</h2>
+        </div>
+        <div class="panel-content">
+          <div class="examples-grid" id="examplesGrid">
+          </div>
+        </div>
+      </section>
+
+      <!-- Schema Panel -->
+      <section class="panel fade-in delay-5">
+        <div class="panel-header justify-between">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <span class="header-icon">🗂️</span>
+            <h2>Database Schema</h2>
+          </div>
+          <button class="btn btn-outline btn-small" onclick="exportDB()" title="Download as .sqlite file">
+            📥 Export DB
+          </button>
+        </div>
+        <div class="panel-content no-pad" id="schemaBody">
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
+  <script src="parser.js"></script>
+</body>
+</html>
